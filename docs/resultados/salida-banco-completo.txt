@@ -1,0 +1,81 @@
+Tamaños: 10,000, 50,000, 100,000
+Condiciones: Aleatorio, Ordenado, Inverso
+Semilla del generador: 25050555
+Cada medición se repite al menos 3 veces (y hasta acumular 0.5 s); se reporta el promedio de CPU y la mediana del tiempo real.
+Algoritmo                  Tipo        Tamaño Condición      CPU (ms)    Real (ms)  Ejec.    Comparaciones      Movimientos OK 
+-------------------------------------------------------------------------------------------------------------------------------
+Burbuja                    Interno     10,000 Aleatorio        91.541       91.738      6       49,994,999       49,738,344 sí 
+Quicksort (pivote último)  Interno     10,000 Aleatorio         0.545        0.528    934          159,541          140,886 sí 
+Quicksort (mediana de 3)   Interno     10,000 Aleatorio         0.619        0.573    825          159,072          154,384 sí 
+ShellSort                  Interno     10,000 Aleatorio         0.743        0.708    682          233,352          212,240 sí 
+Radix LSD                  Interno     10,000 Aleatorio         0.382        0.367   1000           19,998          120,000 sí 
+Intercalación              Externo     10,000 Aleatorio         2.572        3.209    145           38,181          170,000 sí 
+Mezcla Directa             Externo     10,000 Aleatorio        14.885       19.768     25          123,662          280,000 sí 
+Mezcla Natural             Externo     10,000 Aleatorio        13.984       16.631     29          382,249          260,000 sí 
+Burbuja                    Interno     10,000 Ordenado          0.015        0.008   1000            9,999                0 sí 
+Quicksort (pivote último)  Interno     10,000 Ordenado         26.691       26.332     19       49,763,072               94 sí 
+Quicksort (mediana de 3)   Interno     10,000 Ordenado          0.197        0.185   1000          131,365           23,776 sí 
+ShellSort                  Interno     10,000 Ordenado          0.079        0.067   1000           75,243                0 sí 
+Radix LSD                  Interno     10,000 Ordenado          0.380        0.368   1000           19,998          120,000 sí 
+Intercalación              Externo     10,000 Ordenado          2.478        3.095    154           32,282          170,000 sí 
+Mezcla Directa             Externo     10,000 Ordenado         11.453       14.461     35           71,712          280,000 sí 
+Mezcla Natural             Externo     10,000 Ordenado          0.568        0.696    646            9,999           10,000 sí 
+Burbuja                    Interno     10,000 Inverso          71.701       72.188      7       49,995,000       99,989,906 sí 
+Quicksort (pivote último)  Interno     10,000 Inverso          25.269       25.323     20       49,868,557          262,910 sí 
+Quicksort (mediana de 3)   Interno     10,000 Inverso           0.328        0.318   1000          234,882          199,528 sí 
+ShellSort                  Interno     10,000 Inverso           0.190        0.176   1000          120,165           93,627 sí 
+Radix LSD                  Interno     10,000 Inverso           0.380        0.368   1000           19,998          120,000 sí 
+Intercalación              Externo     10,000 Inverso           2.423        3.124    158           25,898          170,000 sí 
+Mezcla Directa             Externo     10,000 Inverso          11.643       14.978     33           64,632          280,000 sí 
+Mezcla Natural             Externo     10,000 Inverso          12.088       15.700     32          344,496          280,000 sí 
+Burbuja                    Interno     50,000 Aleatorio     3,668.909    3,690.308      3    1,249,939,755    1,250,773,146 sí 
+Quicksort (pivote último)  Interno     50,000 Aleatorio         3.155        3.106    158        1,005,485          985,942 sí 
+Quicksort (mediana de 3)   Interno     50,000 Aleatorio         3.342        3.321    150          871,586          856,498 sí 
+ShellSort                  Interno     50,000 Aleatorio         4.566        4.519    109        1,653,524        1,528,891 sí 
+Radix LSD                  Interno     50,000 Aleatorio         1.871        1.847    268           99,998          600,000 sí 
+Intercalación              Externo     50,000 Aleatorio        18.633       20.300     25          298,173        1,050,000 sí 
+Mezcla Directa             Externo     50,000 Aleatorio        60.795       66.525      8          733,299        1,600,000 sí 
+Mezcla Natural             Externo     50,000 Aleatorio        59.516       64.640      8        2,203,265        1,500,000 sí 
+Burbuja                    Interno     50,000 Ordenado          0.058        0.048   1000           49,999                0 sí 
+Quicksort (pivote último)  Interno     50,000 Ordenado        638.552      639.034      3    1,218,702,042            2,490 sí 
+Quicksort (mediana de 3)   Interno     50,000 Ordenado          0.953        0.947    531          781,938          132,126 sí 
+ShellSort                  Interno     50,000 Ordenado          0.440        0.423   1000          455,719                0 sí 
+Radix LSD                  Interno     50,000 Ordenado          1.882        1.865    268           99,998          600,000 sí 
+Intercalación              Externo     50,000 Ordenado         17.460       19.175     26          214,662          950,000 sí 
+Mezcla Directa             Externo     50,000 Ordenado         56.834       63.852      8          413,984        1,600,000 sí 
+Mezcla Natural             Externo     50,000 Ordenado          1.918        2.150    223           49,999           50,000 sí 
+Burbuja                    Interno     50,000 Inverso       1,879.671    1,891.501      3    1,249,975,000    2,499,947,484 sí 
+Quicksort (pivote último)  Interno     50,000 Inverso         626.626      626.640      3    1,234,031,019       31,710,516 sí 
+Quicksort (mediana de 3)   Interno     50,000 Inverso           1.781        1.772    284        1,439,222        1,202,508 sí 
+ShellSort                  Interno     50,000 Inverso           0.940        0.926    540          688,495          490,396 sí 
+Radix LSD                  Interno     50,000 Inverso           1.888        1.873    267           99,998          600,000 sí 
+Intercalación              Externo     50,000 Inverso          17.286       18.481     27          183,590          950,000 sí 
+Mezcla Directa             Externo     50,000 Inverso          58.562       66.010      8          383,112        1,600,000 sí 
+Mezcla Natural             Externo     50,000 Inverso          63.288       69.871      8        1,981,886        1,600,000 sí 
+Burbuja                    Interno    100,000 Aleatorio    15,775.582   15,848.564      3    4,999,917,615    4,997,331,944 sí 
+Quicksort (pivote último)  Interno    100,000 Aleatorio         6.672        6.574     75        2,110,242        2,120,288 sí 
+Quicksort (mediana de 3)   Interno    100,000 Aleatorio         7.073        7.072     71        1,913,517        2,016,474 sí 
+ShellSort                  Interno    100,000 Aleatorio        10.364       10.289     48        4,104,033        3,844,440 sí 
+Radix LSD                  Interno    100,000 Aleatorio         3.821        3.784    129          199,998        1,200,000 sí 
+Intercalación              Externo    100,000 Aleatorio        47.424       50.408     10          694,808        2,300,000 sí 
+Mezcla Directa             Externo    100,000 Aleatorio       128.061      137.723      4        1,566,771        3,400,000 sí 
+Mezcla Natural             Externo    100,000 Aleatorio       125.051      133.273      4        4,706,150        3,200,000 sí 
+Burbuja                    Interno    100,000 Ordenado          0.135        0.119   1000           99,999                0 sí 
+Quicksort (pivote último)  Interno    100,000 Ordenado      2,535.473    2,571.576      3    4,756,364,238            9,788 sí 
+Quicksort (mediana de 3)   Interno    100,000 Ordenado          1.941        1.917    260        1,662,445          267,110 sí 
+ShellSort                  Interno    100,000 Ordenado          0.935        0.919    543          967,146                0 sí 
+Radix LSD                  Interno    100,000 Ordenado          3.857        3.837    131          199,998        1,200,000 sí 
+Intercalación              Externo    100,000 Ordenado         40.786       43.796     12          478,478        2,100,000 sí 
+Mezcla Directa             Externo    100,000 Ordenado        119.589      131.158      4          877,968        3,400,000 sí 
+Mezcla Natural             Externo    100,000 Ordenado          3.725        4.063    121           99,999          100,000 sí 
+Burbuja                    Interno    100,000 Inverso       7,685.206    7,703.585      3    4,999,950,000    9,999,889,928 sí 
+Quicksort (pivote último)  Interno    100,000 Inverso       2,557.115    2,564.702      3    4,875,017,061      243,139,862 sí 
+Quicksort (mediana de 3)   Interno    100,000 Inverso           4.043        3.786    124        3,126,348        2,623,192 sí 
+ShellSort                  Interno    100,000 Inverso           2.115        2.109    239        1,530,738        1,086,836 sí 
+Radix LSD                  Interno    100,000 Inverso           3.867        3.846    130          199,998        1,200,000 sí 
+Intercalación              Externo    100,000 Inverso          40.104       43.186     12          416,334        2,100,000 sí 
+Mezcla Directa             Externo    100,000 Inverso         116.657      126.139      4          817,532        3,400,000 sí 
+Mezcla Natural             Externo    100,000 Inverso         127.798      137.356      4        4,209,148        3,400,000 sí 
+
+[OK] 72 de 72 mediciones produjeron una salida correcta. Duración total: 00:02:21.
+[OK] Resultados guardados en: /home/claude/resultados/resultados-banco-completo.csv

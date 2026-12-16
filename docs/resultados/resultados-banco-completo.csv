@@ -1,0 +1,73 @@
+﻿algoritmo,tipo,tamano,condicion,tiempo_real_ms,tiempo_cpu_ms,ejecuciones,comparaciones,movimientos,pasadas,correcto
+Burbuja,Interno,10000,Aleatorio,91.7381,91.5408,6,49994999,49738344,9998,si
+Quicksort (pivote último),Interno,10000,Aleatorio,0.5281,0.5454,934,159541,140886,6674,si
+Quicksort (mediana de 3),Interno,10000,Aleatorio,0.5733,0.6190,825,159072,154384,5724,si
+ShellSort,Interno,10000,Aleatorio,0.7078,0.7434,682,233352,212240,9,si
+Radix LSD,Interno,10000,Aleatorio,0.3670,0.3816,1000,19998,120000,6,si
+Intercalación,Externo,10000,Aleatorio,3.2087,2.5718,145,38181,170000,3,si
+Mezcla Directa,Externo,10000,Aleatorio,19.7680,14.8846,25,123662,280000,14,si
+Mezcla Natural,Externo,10000,Aleatorio,16.6309,13.9842,29,382249,260000,13,si
+Burbuja,Interno,10000,Ordenado,0.0082,0.0150,1000,9999,0,1,si
+Quicksort (pivote último),Interno,10000,Ordenado,26.3320,26.6912,19,49763072,94,9952,si
+Quicksort (mediana de 3),Interno,10000,Ordenado,0.1846,0.1975,1000,131365,23776,5905,si
+ShellSort,Interno,10000,Ordenado,0.0670,0.0785,1000,75243,0,9,si
+Radix LSD,Interno,10000,Ordenado,0.3676,0.3800,1000,19998,120000,6,si
+Intercalación,Externo,10000,Ordenado,3.0955,2.4781,154,32282,170000,3,si
+Mezcla Directa,Externo,10000,Ordenado,14.4615,11.4531,35,71712,280000,14,si
+Mezcla Natural,Externo,10000,Ordenado,0.6959,0.5682,646,9999,10000,0,si
+Burbuja,Interno,10000,Inverso,72.1875,71.7011,7,49995000,99989906,9999,si
+Quicksort (pivote último),Interno,10000,Inverso,25.3232,25.2690,20,49868557,262910,9974,si
+Quicksort (mediana de 3),Interno,10000,Inverso,0.3183,0.3283,1000,234882,199528,5458,si
+ShellSort,Interno,10000,Inverso,0.1756,0.1895,1000,120165,93627,9,si
+Radix LSD,Interno,10000,Inverso,0.3681,0.3801,1000,19998,120000,6,si
+Intercalación,Externo,10000,Inverso,3.1245,2.4231,158,25898,170000,3,si
+Mezcla Directa,Externo,10000,Inverso,14.9779,11.6431,33,64632,280000,14,si
+Mezcla Natural,Externo,10000,Inverso,15.6998,12.0877,32,344496,280000,14,si
+Burbuja,Interno,50000,Aleatorio,3690.3081,3668.9093,3,1249939755,1250773146,49734,si
+Quicksort (pivote último),Interno,50000,Aleatorio,3.1056,3.1554,158,1005485,985942,33299,si
+Quicksort (mediana de 3),Interno,50000,Aleatorio,3.3205,3.3423,150,871586,856498,28723,si
+ShellSort,Interno,50000,Aleatorio,4.5188,4.5665,109,1653524,1528891,10,si
+Radix LSD,Interno,50000,Aleatorio,1.8475,1.8710,268,99998,600000,6,si
+Intercalación,Externo,50000,Aleatorio,20.3003,18.6331,25,298173,1050000,5,si
+Mezcla Directa,Externo,50000,Aleatorio,66.5252,60.7949,8,733299,1600000,16,si
+Mezcla Natural,Externo,50000,Aleatorio,64.6398,59.5162,8,2203265,1500000,15,si
+Burbuja,Interno,50000,Ordenado,0.0477,0.0579,1000,49999,0,1,si
+Quicksort (pivote último),Interno,50000,Ordenado,639.0336,638.5517,3,1218702042,2490,48767,si
+Quicksort (mediana de 3),Interno,50000,Ordenado,0.9473,0.9529,531,781938,132126,32455,si
+ShellSort,Interno,50000,Ordenado,0.4229,0.4402,1000,455719,0,10,si
+Radix LSD,Interno,50000,Ordenado,1.8647,1.8821,268,99998,600000,6,si
+Intercalación,Externo,50000,Ordenado,19.1748,17.4597,26,214662,950000,5,si
+Mezcla Directa,Externo,50000,Ordenado,63.8515,56.8339,8,413984,1600000,16,si
+Mezcla Natural,Externo,50000,Ordenado,2.1501,1.9181,223,49999,50000,0,si
+Burbuja,Interno,50000,Inverso,1891.5010,1879.6710,3,1249975000,2499947484,49999,si
+Quicksort (pivote último),Interno,50000,Inverso,626.6397,626.6263,3,1234031019,31710516,49380,si
+Quicksort (mediana de 3),Interno,50000,Inverso,1.7724,1.7812,284,1439222,1202508,27880,si
+ShellSort,Interno,50000,Inverso,0.9264,0.9405,540,688495,490396,10,si
+Radix LSD,Interno,50000,Inverso,1.8731,1.8882,267,99998,600000,6,si
+Intercalación,Externo,50000,Inverso,18.4810,17.2859,27,183590,950000,5,si
+Mezcla Directa,Externo,50000,Inverso,66.0100,58.5622,8,383112,1600000,16,si
+Mezcla Natural,Externo,50000,Inverso,69.8708,63.2882,8,1981886,1600000,16,si
+Burbuja,Interno,100000,Aleatorio,15848.5641,15775.5820,3,4999917615,4997331944,99745,si
+Quicksort (pivote último),Interno,100000,Aleatorio,6.5737,6.6723,75,2110242,2120288,66611,si
+Quicksort (mediana de 3),Interno,100000,Aleatorio,7.0722,7.0731,71,1913517,2016474,57577,si
+ShellSort,Interno,100000,Aleatorio,10.2886,10.3644,48,4104033,3844440,11,si
+Radix LSD,Interno,100000,Aleatorio,3.7837,3.8208,129,199998,1200000,6,si
+Intercalación,Externo,100000,Aleatorio,50.4081,47.4237,10,694808,2300000,6,si
+Mezcla Directa,Externo,100000,Aleatorio,137.7232,128.0608,4,1566771,3400000,17,si
+Mezcla Natural,Externo,100000,Aleatorio,133.2729,125.0507,4,4706150,3200000,16,si
+Burbuja,Interno,100000,Ordenado,0.1191,0.1350,1000,99999,0,1,si
+Quicksort (pivote último),Interno,100000,Ordenado,2571.5762,2535.4727,3,4756364238,9788,95241,si
+Quicksort (mediana de 3),Interno,100000,Ordenado,1.9174,1.9414,260,1662445,267110,64297,si
+ShellSort,Interno,100000,Ordenado,0.9186,0.9350,543,967146,0,11,si
+Radix LSD,Interno,100000,Ordenado,3.8373,3.8567,131,199998,1200000,6,si
+Intercalación,Externo,100000,Ordenado,43.7957,40.7861,12,478478,2100000,6,si
+Mezcla Directa,Externo,100000,Ordenado,131.1582,119.5893,4,877968,3400000,17,si
+Mezcla Natural,Externo,100000,Ordenado,4.0629,3.7246,121,99999,100000,0,si
+Burbuja,Interno,100000,Inverso,7703.5852,7685.2063,3,4999950000,9999889928,99999,si
+Quicksort (pivote último),Interno,100000,Inverso,2564.7024,2557.1147,3,4875017061,243139862,97579,si
+Quicksort (mediana de 3),Interno,100000,Inverso,3.7861,4.0426,124,3126348,2623192,56039,si
+ShellSort,Interno,100000,Inverso,2.1086,2.1146,239,1530738,1086836,11,si
+Radix LSD,Interno,100000,Inverso,3.8462,3.8671,130,199998,1200000,6,si
+Intercalación,Externo,100000,Inverso,43.1856,40.1037,12,416334,2100000,6,si
+Mezcla Directa,Externo,100000,Inverso,126.1388,116.6575,4,817532,3400000,17,si
+Mezcla Natural,Externo,100000,Inverso,137.3560,127.7982,4,4209148,3400000,17,si
