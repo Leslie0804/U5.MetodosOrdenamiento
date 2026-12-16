@@ -12,8 +12,3 @@ public interface IObservadorDeArchivos
     /// <param name="archivos">Archivos involucrados; existen mientras dura la llamada.</param>
     void AlTerminarPaso(int numeroDePaso, string descripcion, IReadOnlyList<ArchivoDeTrabajo> archivos);
 }
-
-/// <summary>Un archivo que participa en una pasada, con una etiqueta legible.</summary>
-/// <param name="Etiqueta">Nombre corto, por ejemplo "F", "F1" o "F2".</param>
-/// <param name="Ruta">Ruta completa del archivo.</param>
-public sealed record ArchivoDeTrabajo(string Etiqueta, string Ruta);

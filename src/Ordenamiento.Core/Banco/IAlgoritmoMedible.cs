@@ -2,16 +2,6 @@ using Ordenamiento.Core.Comun;
 
 namespace Ordenamiento.Core.Banco;
 
-/// <summary>Indica si un algoritmo trabaja en memoria o sobre archivos.</summary>
-public enum TipoDeAlgoritmo
-{
-    /// <summary>Ordena un arreglo en memoria principal.</summary>
-    Interno,
-
-    /// <summary>Ordena un archivo en disco.</summary>
-    Externo,
-}
-
 /// <summary>
 /// Adaptador que permite al banco de pruebas medir de la misma forma un ordenamiento interno
 /// (arreglo) y uno externo (archivo). Separa la preparación de la entrada, que no se
