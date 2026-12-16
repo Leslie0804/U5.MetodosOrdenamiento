@@ -14,20 +14,20 @@ internal sealed class ReporteDeBanco : IProgress<ResultadoDeMedicion>
 
     private readonly TextWriter _salida;
 
-    /// <summary>Crea el reporte.</summary>
+    /// <summary>Crea el reporte. O(1).</summary>
     public ReporteDeBanco(TextWriter salida)
     {
         _salida = salida;
     }
 
-    /// <summary>Escribe los nombres de las columnas.</summary>
+    /// <summary>Escribe los nombres de las columnas. O(1).</summary>
     public void EscribirEncabezado()
     {
         _salida.WriteLine(string.Format(Formato, "Algoritmo", "Tipo", "Tamaño", "Condición", "CPU (ms)", "Real (ms)", "Ejec.", "Comparaciones", "Movimientos", "OK"));
         _salida.WriteLine(new string('-', 127));
     }
 
-    /// <summary>Escribe un renglón por resultado.</summary>
+    /// <summary>Escribe un renglón por resultado. O(1).</summary>
     public void Report(ResultadoDeMedicion value)
     {
         _salida.WriteLine(string.Format(
@@ -44,7 +44,7 @@ internal sealed class ReporteDeBanco : IProgress<ResultadoDeMedicion>
             value.ResultadoCorrecto ? "sí" : "NO"));
     }
 
-    /// <summary>Indica si todas las salidas coincidieron con la referencia.</summary>
+    /// <summary>Indica si todas las salidas coincidieron con la referencia. O(r), con r resultados.</summary>
     public void EscribirResumen(IReadOnlyList<ResultadoDeMedicion> resultados, TimeSpan duracion)
     {
         int correctos = resultados.Count(resultado => resultado.ResultadoCorrecto);

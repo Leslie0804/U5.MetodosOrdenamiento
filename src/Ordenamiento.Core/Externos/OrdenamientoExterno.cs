@@ -32,7 +32,7 @@ public abstract class OrdenamientoExterno : IOrdenamientoExterno
     }
 
     /// <summary>
-    /// Ordena un archivo que ya se validó y que tiene al menos dos registros.
+    /// Ordena un archivo que ya se validó y que tiene al menos dos registros. O(costo del algoritmo concreto).
     /// </summary>
     /// <param name="rutaArchivo">Archivo que se ordena en su lugar.</param>
     /// <param name="espacio">Carpeta temporal con las rutas de F1, F2 y un temporal.</param>
@@ -127,6 +127,10 @@ public abstract class OrdenamientoExterno : IOrdenamientoExterno
         new ArchivoDeTrabajo("F", rutaArchivo),
     ];
 
+    /// <summary>Método plantilla: reinicia contadores, ignora archivos de 0 o 1 registro, crea el espacio de trabajo, llama al algoritmo concreto y siempre limpia los temporales. O(costo del algoritmo concreto).</summary>
+    /// <param name="rutaArchivo">Archivo que se ordena en su lugar.</param>
+    /// <param name="observador">Recibe cada pasada, o <c>null</c>.</param>
+    /// <returns>Operaciones contadas.</returns>
     private ConteoDeOperaciones OrdenarConObservador(string rutaArchivo, IObservadorDeArchivos? observador)
     {
         long registros = ArchivoDeEnteros.ContarRegistros(rutaArchivo);

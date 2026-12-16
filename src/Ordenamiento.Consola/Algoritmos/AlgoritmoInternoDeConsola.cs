@@ -11,7 +11,7 @@ internal sealed class AlgoritmoInternoDeConsola : IAlgoritmoDeConsola, IObservad
     private readonly TextWriter _salida;
     private readonly VistaDeArreglo _vista;
 
-    /// <summary>Crea el adaptador.</summary>
+    /// <summary>Crea el adaptador. O(1).</summary>
     public AlgoritmoInternoDeConsola(IOrdenamientoInterno<int> algoritmo, TextWriter salida, VistaDeArreglo vista)
     {
         _algoritmo = algoritmo;
@@ -34,7 +34,7 @@ internal sealed class AlgoritmoInternoDeConsola : IAlgoritmoDeConsola, IObservad
     /// <inheritdoc />
     public ConteoDeOperaciones OrdenarMostrandoPasos(int[] datos) => _algoritmo.Ordenar(datos, this);
 
-    /// <summary>Dibuja el arreglo después de cada paso del algoritmo.</summary>
+    /// <summary>Dibuja el arreglo después de cada paso del algoritmo. O(n).</summary>
     public void AlTerminarPaso(int numeroDePaso, string descripcion, ReadOnlySpan<int> estado)
     {
         _salida.WriteLine($"Paso {numeroDePaso}: {descripcion}");

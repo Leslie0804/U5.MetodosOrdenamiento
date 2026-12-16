@@ -13,7 +13,7 @@ public sealed class AlgoritmoExternoMedible : IAlgoritmoMedible
     private readonly string _rutaDelArchivo;
     private bool _estaPreparado;
 
-    /// <summary>Crea el adaptador con un archivo temporal propio.</summary>
+    /// <summary>Crea el adaptador con un archivo temporal propio. O(1).</summary>
     /// <param name="algoritmo">Ordenamiento externo que se va a medir.</param>
     public AlgoritmoExternoMedible(IOrdenamientoExterno algoritmo)
     {
@@ -51,7 +51,7 @@ public sealed class AlgoritmoExternoMedible : IAlgoritmoMedible
         return ArchivoDeEnteros.Leer(_rutaDelArchivo);
     }
 
-    /// <summary>Borra el archivo temporal.</summary>
+    /// <summary>Borra el archivo temporal. O(1): borra el archivo temporal.</summary>
     public void Dispose()
     {
         if (File.Exists(_rutaDelArchivo))
@@ -60,6 +60,8 @@ public sealed class AlgoritmoExternoMedible : IAlgoritmoMedible
         }
     }
 
+    /// <summary>Impide ejecutar sin haber preparado los datos. O(1).</summary>
+    /// <exception cref="InvalidOperationException">Si no se llamó a Preparar.</exception>
     private void ValidarQueEstePreparado()
     {
         if (!_estaPreparado)

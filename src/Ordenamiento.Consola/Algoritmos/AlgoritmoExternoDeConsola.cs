@@ -14,7 +14,7 @@ internal sealed class AlgoritmoExternoDeConsola : IAlgoritmoDeConsola, IObservad
     private readonly TextWriter _salida;
     private readonly VistaDeArreglo _vista;
 
-    /// <summary>Crea el adaptador.</summary>
+    /// <summary>Crea el adaptador. O(1).</summary>
     public AlgoritmoExternoDeConsola(IOrdenamientoExterno algoritmo, TextWriter salida, VistaDeArreglo vista)
     {
         _algoritmo = algoritmo;
@@ -37,7 +37,7 @@ internal sealed class AlgoritmoExternoDeConsola : IAlgoritmoDeConsola, IObservad
     /// <inheritdoc />
     public ConteoDeOperaciones OrdenarMostrandoPasos(int[] datos) => OrdenarConArchivo(datos, mostrarPasos: true);
 
-    /// <summary>Dibuja el contenido de cada archivo de trabajo al terminar una pasada.</summary>
+    /// <summary>Dibuja el contenido de cada archivo de trabajo al terminar una pasada. O(registros de los archivos de trabajo).</summary>
     public void AlTerminarPaso(int numeroDePaso, string descripcion, IReadOnlyList<ArchivoDeTrabajo> archivos)
     {
         _salida.WriteLine($"Pasada {numeroDePaso}: {descripcion}");
@@ -50,6 +50,10 @@ internal sealed class AlgoritmoExternoDeConsola : IAlgoritmoDeConsola, IObservad
         _salida.WriteLine();
     }
 
+    /// <summary>Escribe los datos en un archivo temporal, lo ordena con el método externo, copia el resultado de vuelta al arreglo y borra el archivo. O(costo del método externo).</summary>
+    /// <param name="datos">Datos que se ordenan; reciben el resultado.</param>
+    /// <param name="mostrarPasos">Si se dibuja cada pasada.</param>
+    /// <returns>Operaciones contadas.</returns>
     private ConteoDeOperaciones OrdenarConArchivo(int[] datos, bool mostrarPasos)
     {
         string ruta = Path.Combine(Path.GetTempPath(), $"consola-ordenamiento-{Guid.NewGuid():N}.bin");

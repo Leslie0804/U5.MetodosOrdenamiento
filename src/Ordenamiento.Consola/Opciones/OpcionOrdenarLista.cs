@@ -11,7 +11,7 @@ internal sealed class OpcionOrdenarLista : IOpcionDeMenu
 
     private readonly ContextoDeConsola _contexto;
 
-    /// <summary>Crea la opción.</summary>
+    /// <summary>Crea la opción. O(1).</summary>
     public OpcionOrdenarLista(ContextoDeConsola contexto)
     {
         _contexto = contexto;

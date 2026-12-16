@@ -22,7 +22,7 @@ internal sealed class OpcionTrazaPasoAPaso : IOpcionDeMenu
 
     private readonly ContextoDeConsola _contexto;
 
-    /// <summary>Crea la opción.</summary>
+    /// <summary>Crea la opción. O(1).</summary>
     public OpcionTrazaPasoAPaso(ContextoDeConsola contexto)
     {
         _contexto = contexto;
@@ -49,6 +49,8 @@ internal sealed class OpcionTrazaPasoAPaso : IOpcionDeMenu
         Mensajes.Exito(_contexto.Salida, $"{algoritmo.Nombre} terminó. {SelectorDeAlgoritmo.Describir(conteo)}.");
     }
 
+    /// <summary>Pregunta si los datos se escriben o se generan y los obtiene. O(n).</summary>
+    /// <returns>Datos para la traza.</returns>
     private int[] ObtenerDatos()
     {
         _contexto.Salida.WriteLine($"  {OrigenEscrito}. Escribir los datos");
@@ -57,9 +59,13 @@ internal sealed class OpcionTrazaPasoAPaso : IOpcionDeMenu
         return origen == OrigenEscrito ? LeerDatosEscritos() : GenerarDatos();
     }
 
+    /// <summary>Lee la lista escrita por el usuario, validada. O(n).</summary>
+    /// <returns>Datos escritos.</returns>
     private int[] LeerDatosEscritos() =>
         _contexto.Entrada.LeerListaDeEnteros($"Escribe hasta {MaximoDeDatos} números separados por espacios: ", MaximoDeDatos);
 
+    /// <summary>Pide la cantidad y la condición (aleatorio, ordenado o inverso) y genera los datos. O(n log n) por las condiciones ordenada e inversa.</summary>
+    /// <returns>Datos generados.</returns>
     private int[] GenerarDatos()
     {
         int cantidad = _contexto.Entrada.LeerEnteroEnRango(

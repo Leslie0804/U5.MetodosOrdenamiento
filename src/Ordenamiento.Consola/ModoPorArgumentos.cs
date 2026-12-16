@@ -24,13 +24,13 @@ internal sealed class ModoPorArgumentos
 
     private readonly ContextoDeConsola _contexto;
 
-    /// <summary>Crea el modo por argumentos.</summary>
+    /// <summary>Crea el modo por argumentos. O(1).</summary>
     public ModoPorArgumentos(ContextoDeConsola contexto)
     {
         _contexto = contexto;
     }
 
-    /// <summary>Interpreta los argumentos y ejecuta la acción pedida.</summary>
+    /// <summary>Interpreta los argumentos y ejecuta la acción pedida. O(costo del modo elegido).</summary>
     /// <returns>0 si todo salió bien; 1 si los argumentos no son válidos.</returns>
     public int Ejecutar(string[] argumentos) => argumentos[0] switch
     {
@@ -40,6 +40,9 @@ internal sealed class ModoPorArgumentos
         _ => MostrarAyuda(CodigoDeArgumentosInvalidos),
     };
 
+    /// <summary>Corre el banco completo o el rápido y exporta el CSV. O(costo del banco).</summary>
+    /// <param name="argumentos">Argumentos de la línea de comandos.</param>
+    /// <returns>0 si terminó bien; 1 si el tipo de banco no existe.</returns>
     private int EjecutarBanco(string[] argumentos)
     {
         string tipo = argumentos.Length > 1 && !argumentos[1].StartsWith("--", StringComparison.Ordinal)
@@ -65,12 +68,17 @@ internal sealed class ModoPorArgumentos
         return CodigoDeExito;
     }
 
+    /// <summary>Corre la demostración automática de casos límite. O(1): los datos son fijos y pequeños.</summary>
+    /// <returns>Siempre 0.</returns>
     private int EjecutarDemostracion()
     {
         new OpcionDemostracionAutomatica(_contexto).Ejecutar();
         return CodigoDeExito;
     }
 
+    /// <summary>Busca el valor que sigue a <c>--csv</c>. O(a), con a argumentos.</summary>
+    /// <param name="argumentos">Argumentos de la línea de comandos.</param>
+    /// <returns>La ruta indicada o <c>null</c> si no se indicó.</returns>
     private static string? BuscarRutaCsv(string[] argumentos)
     {
         int posicion = Array.IndexOf(argumentos, ArgumentoCsv);
@@ -78,6 +86,9 @@ internal sealed class ModoPorArgumentos
         return tieneValor ? argumentos[posicion + 1] : null;
     }
 
+    /// <summary>Escribe la forma de uso del programa. O(1).</summary>
+    /// <param name="codigoDeSalida">Código que se devuelve después de mostrar la ayuda.</param>
+    /// <returns>El mismo código recibido.</returns>
     private int MostrarAyuda(int codigoDeSalida)
     {
         TextWriter salida = _contexto.Salida;

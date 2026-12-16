@@ -46,6 +46,6 @@ internal sealed class LectorDeEnteros : IDisposable
         }
     }
 
-    /// <summary>Cierra el archivo.</summary>
+    /// <summary>Cierra el archivo. O(1).</summary>
     public void Dispose() => _lector.Dispose();
 }

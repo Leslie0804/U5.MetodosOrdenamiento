@@ -9,7 +9,7 @@ internal sealed class OpcionBancoDePruebas : IOpcionDeMenu
     private readonly ConfiguracionDelBanco _configuracion;
     private readonly EjecutorDeBanco _ejecutor;
 
-    /// <summary>Crea la opción.</summary>
+    /// <summary>Crea la opción. O(1).</summary>
     /// <param name="contexto">Entrada, salida y vista.</param>
     /// <param name="titulo">Texto en el menú.</param>
     /// <param name="configuracion">Tamaños y condiciones que se medirán.</param>

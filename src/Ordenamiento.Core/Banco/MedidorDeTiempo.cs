@@ -31,13 +31,13 @@ public sealed class MedidorDeTiempo
     private readonly int _ejecucionesMaximas;
     private readonly TimeSpan _tiempoMinimoAcumulado;
 
-    /// <summary>Crea un medidor con 3 ejecuciones mínimas, 1000 máximas y 0.5 s acumulados.</summary>
+    /// <summary>Crea un medidor con 3 ejecuciones mínimas, 1000 máximas y 0.5 s acumulados. O(1).</summary>
     public MedidorDeTiempo()
         : this(EjecucionesMinimasPredeterminadas, EjecucionesMaximasPredeterminadas, TiempoMinimoPredeterminado)
     {
     }
 
-    /// <summary>Crea un medidor con reglas de repetición propias.</summary>
+    /// <summary>Crea un medidor con reglas de repetición propias. O(1).</summary>
     /// <param name="ejecucionesMinimas">Ejecuciones que siempre se hacen (al menos 1).</param>
     /// <param name="ejecucionesMaximas">Tope de ejecuciones para casos muy rápidos.</param>
     /// <param name="tiempoMinimoAcumulado">Tiempo real que se busca acumular antes de detenerse.</param>
@@ -54,7 +54,7 @@ public sealed class MedidorDeTiempo
 
     /// <summary>
     /// Ejecuta el algoritmo las veces necesarias y devuelve la mediana del tiempo real y el
-    /// promedio del tiempo de CPU. La preparación de cada ejecución no se cronometra.
+    /// promedio del tiempo de CPU. La preparación de cada ejecución no se cronometra. O(r · costo del algoritmo), con r ejecuciones.
     /// </summary>
     /// <param name="algoritmo">Algoritmo que se mide.</param>
     /// <param name="datos">Datos de entrada; no se modifican.</param>
@@ -95,13 +95,17 @@ public sealed class MedidorDeTiempo
             conteo);
     }
 
+    /// <summary>Decide si hace falta otra ejecución: siempre hasta el mínimo, y después mientras no se acumule el tiempo mínimo y no se llegue al máximo. O(1).</summary>
+    /// <param name="ejecucionesHechas">Ejecuciones ya medidas.</param>
+    /// <param name="realAcumulado">Tiempo real acumulado.</param>
+    /// <returns><c>true</c> si se debe repetir.</returns>
     private bool DebeRepetir(int ejecucionesHechas, TimeSpan realAcumulado) =>
         ejecucionesHechas < _ejecucionesMinimas
         || (realAcumulado < _tiempoMinimoAcumulado && ejecucionesHechas < _ejecucionesMaximas);
 
     /// <summary>
     /// Fuerza una recolección de basura ANTES de cronometrar, para que no ocurra una a mitad
-    /// de la medición y se le cobre al algoritmo un trabajo que no hizo.
+    /// de la medición y se le cobre al algoritmo un trabajo que no hizo. O(tamaño del montículo administrado).
     /// </summary>
     private static void LiberarMemoriaPendiente()
     {

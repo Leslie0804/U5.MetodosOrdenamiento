@@ -93,6 +93,10 @@ public sealed class OrdenamientoMezclaNatural : OrdenamientoExterno
         return corridasEscritas;
     }
 
+    /// <summary>Fusiona la corrida actual de F1 con la de F2 hasta que una termine y copia el resto de la otra. O(r1 + r2), con r1 y r2 sus longitudes.</summary>
+    /// <param name="f1">Lector de F1.</param>
+    /// <param name="f2">Lector de F2.</param>
+    /// <param name="destino">Archivo destino.</param>
     private void FusionarUnParDeCorridas(LectorDeEnteros f1, LectorDeEnteros f2, EscritorDeEnteros destino)
     {
         bool terminoCorridaF1 = false;
@@ -121,6 +125,10 @@ public sealed class OrdenamientoMezclaNatural : OrdenamientoExterno
         }
     }
 
+    /// <summary>Copia tal cual las corridas que sobran cuando el otro archivo ya se agotó. O(registros restantes).</summary>
+    /// <param name="origen">Archivo con corridas sobrantes.</param>
+    /// <param name="destino">Archivo destino.</param>
+    /// <returns>Corridas copiadas.</returns>
     private int CopiarCorridasRestantes(LectorDeEnteros origen, EscritorDeEnteros destino)
     {
         int corridas = 0;
@@ -133,6 +141,9 @@ public sealed class OrdenamientoMezclaNatural : OrdenamientoExterno
         return corridas;
     }
 
+    /// <summary>Copia registros hasta detectar el fin de la corrida natural actual. O(longitud de la corrida).</summary>
+    /// <param name="origen">Archivo de origen.</param>
+    /// <param name="destino">Archivo destino.</param>
     private void CopiarCorridaNatural(LectorDeEnteros origen, EscritorDeEnteros destino)
     {
         bool terminoCorrida;

@@ -8,6 +8,10 @@ internal sealed class ObservadorQueRegistra : IObservadorDePasos<int>
 {
     public List<int> NumerosDePaso { get; } = [];
 
+    /// <summary>Registra el número de paso. O(1) amortizado.</summary>
+    /// <param name="numeroDePaso">Número del paso.</param>
+    /// <param name="descripcion">Descripción (no se usa).</param>
+    /// <param name="estado">Estado del arreglo (no se usa).</param>
     public void AlTerminarPaso(int numeroDePaso, string descripcion, ReadOnlySpan<int> estado) =>
         NumerosDePaso.Add(numeroDePaso);
 }
@@ -17,6 +21,10 @@ internal sealed class ObservadorDeCarpetas : IObservadorDeArchivos
 {
     public HashSet<string> Carpetas { get; } = [];
 
+    /// <summary>Registra la carpeta de cada archivo de trabajo. O(archivos).</summary>
+    /// <param name="numeroDePaso">Número del paso.</param>
+    /// <param name="descripcion">Descripción (no se usa).</param>
+    /// <param name="archivos">Archivos de trabajo del paso.</param>
     public void AlTerminarPaso(int numeroDePaso, string descripcion, IReadOnlyList<ArchivoDeTrabajo> archivos)
     {
         foreach (ArchivoDeTrabajo archivo in archivos)

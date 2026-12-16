@@ -6,6 +6,9 @@ namespace Ordenamiento.Tests.Soporte;
 /// </summary>
 internal readonly record struct Registro(int Clave, int OrdenOriginal) : IComparable<Registro>
 {
+    /// <summary>Compara solo por la clave, para poder comprobar la estabilidad. O(1).</summary>
+    /// <param name="otro">Registro con el que se compara.</param>
+    /// <returns>Negativo, cero o positivo.</returns>
     public int CompareTo(Registro otro) => Clave.CompareTo(otro.Clave);
 
     /// <summary>Crea registros numerando su posición original desde 0.</summary>

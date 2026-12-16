@@ -30,7 +30,7 @@ internal sealed class OpcionDemostracionAutomatica : IOpcionDeMenu
     private int _verificaciones;
     private int _correctas;
 
-    /// <summary>Crea la opción.</summary>
+    /// <summary>Crea la opción. O(1).</summary>
     public OpcionDemostracionAutomatica(ContextoDeConsola contexto)
     {
         _contexto = contexto;
@@ -54,6 +54,9 @@ internal sealed class OpcionDemostracionAutomatica : IOpcionDeMenu
         EscribirResumen();
     }
 
+    /// <summary>Ordena el mismo caso con los ocho algoritmos y compara cada salida con <c>Array.Sort</c>. O(8 · costo de ordenar el caso).</summary>
+    /// <param name="nombre">Nombre del caso límite.</param>
+    /// <param name="datos">Datos del caso.</param>
     private void ProbarCasoLimite(string nombre, int[] datos)
     {
         Mensajes.Titulo(_contexto.Salida, $"Caso: {nombre}");
@@ -73,6 +76,7 @@ internal sealed class OpcionDemostracionAutomatica : IOpcionDeMenu
         }
     }
 
+    /// <summary>Provoca a propósito cada error que el programa debe rechazar, en una carpeta temporal que se borra al final. O(1).</summary>
     private void ProbarErroresEsperados()
     {
         Mensajes.Titulo(_contexto.Salida, "Errores que el programa debe rechazar");
@@ -93,6 +97,10 @@ internal sealed class OpcionDemostracionAutomatica : IOpcionDeMenu
         }
     }
 
+    /// <summary>Ejecuta una acción que debe fallar con un tipo de excepción concreto y registra si así ocurrió. O(costo de la acción).</summary>
+    /// <typeparam name="TExcepcion">Excepción esperada.</typeparam>
+    /// <param name="descripcion">Qué se intenta hacer.</param>
+    /// <param name="accion">Operación inválida.</param>
     private void ProbarError<TExcepcion>(string descripcion, Action accion) where TExcepcion : Exception
     {
         try
@@ -106,6 +114,8 @@ internal sealed class OpcionDemostracionAutomatica : IOpcionDeMenu
         }
     }
 
+    /// <summary>Crea un archivo de 6 bytes (1.5 registros) e intenta ordenarlo; debe fallar. O(1).</summary>
+    /// <param name="carpeta">Carpeta temporal.</param>
     private static void OrdenarArchivoDanado(string carpeta)
     {
         string ruta = Path.Combine(carpeta, "danado.bin");
@@ -114,6 +124,8 @@ internal sealed class OpcionDemostracionAutomatica : IOpcionDeMenu
         new OrdenamientoMezclaNatural().Ordenar(ruta);
     }
 
+    /// <summary>Intenta intercalar un archivo que no está ordenado; debe fallar. O(1).</summary>
+    /// <param name="carpeta">Carpeta temporal.</param>
     private static void IntercalarDesordenado(string carpeta)
     {
         string rutaA = Path.Combine(carpeta, "A.bin");
@@ -123,6 +135,10 @@ internal sealed class OpcionDemostracionAutomatica : IOpcionDeMenu
         new OrdenamientoPorIntercalacion().IntercalarArchivosOrdenados(rutaA, rutaB, Path.Combine(carpeta, "C.bin"));
     }
 
+    /// <summary>Cuenta una verificación y escribe el mensaje de éxito o de error. O(1).</summary>
+    /// <param name="esCorrecto">Resultado de la verificación.</param>
+    /// <param name="mensajeDeExito">Texto si fue correcta.</param>
+    /// <param name="mensajeDeError">Texto si falló.</param>
     private void Verificar(bool esCorrecto, string mensajeDeExito, string mensajeDeError)
     {
         _verificaciones++;
@@ -137,6 +153,7 @@ internal sealed class OpcionDemostracionAutomatica : IOpcionDeMenu
         }
     }
 
+    /// <summary>Escribe cuántas verificaciones fueron correctas. O(1).</summary>
     private void EscribirResumen()
     {
         _contexto.Salida.WriteLine();

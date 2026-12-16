@@ -9,7 +9,7 @@ public sealed class AlgoritmoInternoMedible : IAlgoritmoMedible
     private readonly IOrdenamientoInterno<int> _algoritmo;
     private int[]? _copiaDeTrabajo;
 
-    /// <summary>Crea el adaptador.</summary>
+    /// <summary>Crea el adaptador. O(1).</summary>
     /// <param name="algoritmo">Ordenamiento interno que se va a medir.</param>
     public AlgoritmoInternoMedible(IOrdenamientoInterno<int> algoritmo)
     {
@@ -44,11 +44,14 @@ public sealed class AlgoritmoInternoMedible : IAlgoritmoMedible
     /// <inheritdoc />
     public int[] ObtenerResultado() => (int[])ObtenerCopiaPreparada().Clone();
 
-    /// <summary>No hay recursos externos que liberar.</summary>
+    /// <summary>No hay recursos externos que liberar. O(1).</summary>
     public void Dispose()
     {
     }
 
+    /// <summary>Devuelve la copia de trabajo o informa que falta llamar a Preparar. O(1).</summary>
+    /// <returns>La copia de trabajo.</returns>
+    /// <exception cref="InvalidOperationException">Si no se llamó a Preparar.</exception>
     private int[] ObtenerCopiaPreparada() =>
         _copiaDeTrabajo ?? throw new InvalidOperationException("Primero se deben preparar los datos con Preparar().");
 }

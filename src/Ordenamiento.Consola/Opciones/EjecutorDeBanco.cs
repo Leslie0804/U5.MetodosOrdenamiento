@@ -14,13 +14,13 @@ internal sealed class EjecutorDeBanco
 {
     private readonly TextWriter _salida;
 
-    /// <summary>Crea el ejecutor.</summary>
+    /// <summary>Crea el ejecutor. O(1).</summary>
     public EjecutorDeBanco(TextWriter salida)
     {
         _salida = salida;
     }
 
-    /// <summary>Describe qué se va a medir.</summary>
+    /// <summary>Describe qué se va a medir. O(1).</summary>
     public void DescribirConfiguracion(ConfiguracionDelBanco configuracion)
     {
         string tamanos = string.Join(", ", configuracion.Tamanos.Select(tamano => tamano.ToString("N0")));
@@ -31,7 +31,7 @@ internal sealed class EjecutorDeBanco
         _salida.WriteLine("Cada medición se repite al menos 3 veces (y hasta acumular 0.5 s); se reporta el promedio de CPU y la mediana del tiempo real.");
     }
 
-    /// <summary>Ejecuta el banco y devuelve los resultados.</summary>
+    /// <summary>Ejecuta el banco y devuelve los resultados. O(costo del banco).</summary>
     public IReadOnlyList<ResultadoDeMedicion> Ejecutar(ConfiguracionDelBanco configuracion)
     {
         IReadOnlyList<IAlgoritmoMedible> algoritmos = CatalogoDeAlgoritmos.CrearMedibles();
@@ -54,7 +54,7 @@ internal sealed class EjecutorDeBanco
         }
     }
 
-    /// <summary>Guarda los resultados en CSV e informa la ruta completa.</summary>
+    /// <summary>Guarda los resultados en CSV e informa la ruta completa. O(r), con r renglones.</summary>
     public void Exportar(IReadOnlyList<ResultadoDeMedicion> resultados, string ruta)
     {
         ExportadorCsv.Exportar(resultados, ruta);

@@ -6,7 +6,7 @@ namespace Ordenamiento.Consola.Interfaz;
 /// </summary>
 internal sealed class EntradaTerminadaException : Exception
 {
-    /// <summary>Crea la excepción con un mensaje en español.</summary>
+    /// <summary>Crea la excepción con un mensaje en español. O(1).</summary>
     public EntradaTerminadaException()
         : base("La entrada estándar se cerró.")
     {

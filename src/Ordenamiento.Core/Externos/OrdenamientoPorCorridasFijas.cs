@@ -68,6 +68,11 @@ public abstract class OrdenamientoPorCorridasFijas : OrdenamientoExterno
         }
     }
 
+    /// <summary>Fusiona una corrida de longitud fija de F1 con la correspondiente de F2. O(2 · longitud).</summary>
+    /// <param name="f1">Lector de F1.</param>
+    /// <param name="f2">Lector de F2.</param>
+    /// <param name="destino">Archivo destino.</param>
+    /// <param name="longitud">Longitud de las corridas en esta pasada.</param>
     private void FusionarUnParDeCorridas(LectorDeEnteros f1, LectorDeEnteros f2, EscritorDeEnteros destino, long longitud)
     {
         // Cuántos registros faltan por tomar de la corrida actual de cada archivo.

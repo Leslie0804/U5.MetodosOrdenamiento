@@ -19,7 +19,7 @@ public sealed class OrdenamientoQuicksort<T> : OrdenamientoInterno<T> where T : 
 
     private readonly EstrategiaDePivote _estrategia;
 
-    /// <summary>Crea un Quicksort con la estrategia de pivote indicada.</summary>
+    /// <summary>Crea un Quicksort con la estrategia de pivote indicada. O(1).</summary>
     /// <param name="estrategia">Cómo se elige el pivote de cada partición.</param>
     /// <exception cref="ArgumentOutOfRangeException">Si la estrategia no existe.</exception>
     public OrdenamientoQuicksort(EstrategiaDePivote estrategia)
@@ -49,7 +49,7 @@ public sealed class OrdenamientoQuicksort<T> : OrdenamientoInterno<T> where T : 
     /// pequeña y resuelve la más grande con el ciclo. Así la pila crece a lo más log2(n)
     /// niveles, aun en el peor caso. Sin este cuidado, 100 000 datos ordenados con pivote
     /// último provocarían 100 000 llamadas anidadas y un desbordamiento de pila que
-    /// cerraría el programa sin poder atraparlo.
+    /// cerraría el programa sin poder atraparlo. O(n log n) promedio y O(n²) en el peor caso; pila O(log n).
     /// </summary>
     private void OrdenarRango(T[] datos, int inicio, int fin)
     {
@@ -111,6 +111,10 @@ public sealed class OrdenamientoQuicksort<T> : OrdenamientoInterno<T> where T : 
         return fronteraDeMenores;
     }
 
+    /// <summary>Deja el pivote elegido en la posición <paramref name="fin"/>, donde lo espera la partición de Lomuto. O(1).</summary>
+    /// <param name="datos">Arreglo que se ordena.</param>
+    /// <param name="inicio">Inicio del rango.</param>
+    /// <param name="fin">Fin del rango.</param>
     private void ColocarPivoteAlFinal(T[] datos, int inicio, int fin)
     {
         // Con pivote último no hay nada que mover: el pivote ya está en 'fin'.

@@ -9,7 +9,7 @@ public sealed class ConfiguracionDelBanco
     private static readonly CondicionDeDatos[] TodasLasCondiciones =
         [CondicionDeDatos.Aleatorio, CondicionDeDatos.Ordenado, CondicionDeDatos.Inverso];
 
-    /// <summary>Crea una configuración.</summary>
+    /// <summary>Crea una configuración. O(t + c), con t tamaños y c condiciones.</summary>
     /// <param name="tamanos">Tamaños de los conjuntos de datos; cada uno debe ser 0 o mayor.</param>
     /// <param name="condiciones">Condiciones que se prueban con cada tamaño.</param>
     /// <param name="semilla">Semilla del generador de datos.</param>

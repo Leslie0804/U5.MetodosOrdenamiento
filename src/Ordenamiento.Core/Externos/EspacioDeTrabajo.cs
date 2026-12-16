@@ -28,7 +28,7 @@ public sealed class EspacioDeTrabajo : IDisposable
     /// <summary>Archivo de paso para construir un resultado antes de reemplazar el original.</summary>
     public string Temporal => Path.Combine(Carpeta, "temporal.bin");
 
-    /// <summary>Borra la carpeta y todo su contenido.</summary>
+    /// <summary>Borra la carpeta y todo su contenido. O(archivos temporales).</summary>
     public void Dispose()
     {
         if (Directory.Exists(Carpeta))

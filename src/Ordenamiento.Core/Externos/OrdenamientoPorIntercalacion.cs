@@ -33,14 +33,14 @@ public sealed class OrdenamientoPorIntercalacion : OrdenamientoPorCorridasFijas
 
     /// <summary>
     /// Crea el método con bloques de <see cref="TamanoDeBloquePredeterminado"/> registros
-    /// ordenados con Radix LSD, que es estable y lineal.
+    /// ordenados con Radix LSD, que es estable y lineal. O(1).
     /// </summary>
     public OrdenamientoPorIntercalacion()
         : this(TamanoDeBloquePredeterminado, new OrdenamientoRadix())
     {
     }
 
-    /// <summary>Crea el método con el tamaño de bloque y el ordenamiento interno indicados.</summary>
+    /// <summary>Crea el método con el tamaño de bloque y el ordenamiento interno indicados. O(1).</summary>
     /// <param name="tamanoDeBloque">Registros que se ordenan en memoria a la vez (M).</param>
     /// <param name="ordenamientoDeBloques">Método interno con el que se ordena cada bloque.</param>
     /// <exception cref="ArgumentOutOfRangeException">Si el tamaño de bloque es menor que 1.</exception>
@@ -136,6 +136,10 @@ public sealed class OrdenamientoPorIntercalacion : OrdenamientoPorCorridasFijas
         File.Move(rutaTemporal, rutaArchivo, overwrite: true);
     }
 
+    /// <summary>Lee hasta M registros del archivo al bloque en memoria. O(M).</summary>
+    /// <param name="lector">Lector del archivo.</param>
+    /// <param name="bloque">Bloque destino.</param>
+    /// <returns>Registros leídos (menos de M solo al final del archivo).</returns>
     private static int LlenarBloque(LectorDeEnteros lector, int[] bloque)
     {
         int leidos = 0;
@@ -149,6 +153,9 @@ public sealed class OrdenamientoPorIntercalacion : OrdenamientoPorCorridasFijas
         return leidos;
     }
 
+    /// <summary>Escribe una corrida ya ordenada y cuenta las escrituras. O(longitud de la corrida).</summary>
+    /// <param name="escritor">Archivo destino.</param>
+    /// <param name="corrida">Registros ordenados.</param>
     private void EscribirCorrida(EscritorDeEnteros escritor, int[] corrida)
     {
         foreach (int valor in corrida)
@@ -159,6 +166,11 @@ public sealed class OrdenamientoPorIntercalacion : OrdenamientoPorCorridasFijas
         RegistrarMovimientos(corrida.Length);
     }
 
+    /// <summary>Transfiere un registro y comprueba que el siguiente no sea menor, porque intercalar exige entradas ordenadas. O(1).</summary>
+    /// <param name="origen">Archivo de entrada.</param>
+    /// <param name="destino">Archivo destino.</param>
+    /// <param name="rutaOrigen">Ruta, para el mensaje de error.</param>
+    /// <exception cref="InvalidOperationException">Si la entrada no está ordenada.</exception>
     private void TransferirVerificandoOrden(LectorDeEnteros origen, EscritorDeEnteros destino, string rutaOrigen)
     {
         int valorTransferido = origen.Actual;
@@ -172,6 +184,10 @@ public sealed class OrdenamientoPorIntercalacion : OrdenamientoPorCorridasFijas
         }
     }
 
+    /// <summary>Copia lo que queda de un archivo sin dejar de verificar su orden. O(registros restantes).</summary>
+    /// <param name="origen">Archivo de entrada.</param>
+    /// <param name="destino">Archivo destino.</param>
+    /// <param name="rutaOrigen">Ruta, para el mensaje de error.</param>
     private void CopiarRestoVerificandoOrden(LectorDeEnteros origen, EscritorDeEnteros destino, string rutaOrigen)
     {
         while (origen.HayDato)
@@ -180,6 +196,11 @@ public sealed class OrdenamientoPorIntercalacion : OrdenamientoPorCorridasFijas
         }
     }
 
+    /// <summary>Impide que el destino sea una de las entradas, porque se sobrescribiría mientras se lee. O(longitud de las rutas).</summary>
+    /// <param name="rutaDestino">Archivo destino.</param>
+    /// <param name="rutaA">Primer archivo de entrada.</param>
+    /// <param name="rutaB">Segundo archivo de entrada.</param>
+    /// <exception cref="ArgumentException">Si el destino coincide con una entrada.</exception>
     private static void ValidarDestinoDistinto(string rutaDestino, string rutaA, string rutaB)
     {
         Validar.RutaConTexto(rutaDestino);

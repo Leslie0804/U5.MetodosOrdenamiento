@@ -22,6 +22,6 @@ internal sealed class EscritorDeEnteros : IDisposable
     /// <param name="valor">Entero que se escribe.</param>
     public void Escribir(int valor) => _escritor.Write(valor);
 
-    /// <summary>Vacía el búfer y cierra el archivo.</summary>
+    /// <summary>Vacía el búfer y cierra el archivo. O(tamaño del búfer), porque escribe lo pendiente.</summary>
     public void Dispose() => _escritor.Dispose();
 }

@@ -40,7 +40,7 @@ public abstract class OrdenamientoInterno<T> : IOrdenamientoInterno<T> where T :
 
     /// <summary>
     /// Ordena un arreglo que ya se validó y que tiene al menos dos elementos.
-    /// Cada algoritmo concreto implementa aquí su estrategia.
+    /// Cada algoritmo concreto implementa aquí su estrategia. O(costo del algoritmo concreto).
     /// </summary>
     /// <param name="datos">Arreglo con dos o más elementos.</param>
     protected abstract void OrdenarArreglo(T[] datos);
@@ -99,6 +99,10 @@ public abstract class OrdenamientoInterno<T> : IOrdenamientoInterno<T> where T :
         _observador.AlTerminarPaso(numeroDePaso, descripcion, datos);
     }
 
+    /// <summary>Método plantilla: reinicia contadores, ignora arreglos de 0 o 1 elemento y llama al algoritmo concreto. O(costo del algoritmo concreto).</summary>
+    /// <param name="datos">Arreglo que se ordena en su lugar.</param>
+    /// <param name="observador">Recibe cada paso, o <c>null</c>.</param>
+    /// <returns>Operaciones contadas.</returns>
     private ConteoDeOperaciones OrdenarConObservador(T[] datos, IObservadorDePasos<T>? observador)
     {
         _contador.Reiniciar();
@@ -119,6 +123,10 @@ public abstract class OrdenamientoInterno<T> : IOrdenamientoInterno<T> where T :
         }
     }
 
+    /// <summary>Rellena la plantilla de un paso con sus valores; solo se llama si hay observador. O(v), con v valores.</summary>
+    /// <param name="plantilla">Texto con marcadores {0}, {1}…</param>
+    /// <param name="valores">Valores del paso.</param>
+    /// <returns>Descripción del paso.</returns>
     private static string FormatearDescripcion(string plantilla, ReadOnlySpan<long> valores)
     {
         object[] argumentos = new object[valores.Length];

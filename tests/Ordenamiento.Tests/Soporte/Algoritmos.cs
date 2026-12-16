@@ -10,18 +10,31 @@ namespace Ordenamiento.Tests.Soporte;
 /// </summary>
 public static class Algoritmos
 {
+    /// <summary>Nombres de los cinco algoritmos internos, como datos de teoría. O(1).</summary>
+    /// <returns>Un caso por algoritmo.</returns>
     public static TheoryData<string> NombresDeInternos() =>
         CrearDatosDeTeoria(CatalogoDeAlgoritmos.CrearInternos().Select(algoritmo => algoritmo.Nombre));
 
+    /// <summary>Nombres de los tres algoritmos externos, como datos de teoría. O(1).</summary>
+    /// <returns>Un caso por algoritmo.</returns>
     public static TheoryData<string> NombresDeExternos() =>
         CrearDatosDeTeoria(CatalogoDeAlgoritmos.CrearExternos().Select(algoritmo => algoritmo.Nombre));
 
+    /// <summary>Crea una instancia nueva del algoritmo interno con ese nombre. O(1).</summary>
+    /// <param name="nombre">Nombre del algoritmo.</param>
+    /// <returns>El algoritmo.</returns>
     public static IOrdenamientoInterno<int> CrearInterno(string nombre) =>
         CatalogoDeAlgoritmos.CrearInternos().Single(algoritmo => algoritmo.Nombre == nombre);
 
+    /// <summary>Crea una instancia nueva del algoritmo externo con ese nombre. O(1).</summary>
+    /// <param name="nombre">Nombre del algoritmo.</param>
+    /// <returns>El algoritmo.</returns>
     public static IOrdenamientoExterno CrearExterno(string nombre) =>
         CatalogoDeAlgoritmos.CrearExternos().Single(algoritmo => algoritmo.Nombre == nombre);
 
+    /// <summary>Convierte una lista de nombres en datos de teoría. O(k).</summary>
+    /// <param name="nombres">Nombres de los algoritmos.</param>
+    /// <returns>Un caso por nombre.</returns>
     private static TheoryData<string> CrearDatosDeTeoria(IEnumerable<string> nombres)
     {
         var datos = new TheoryData<string>();

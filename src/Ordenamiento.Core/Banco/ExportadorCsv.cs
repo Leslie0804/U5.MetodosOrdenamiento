@@ -44,6 +44,9 @@ public static class ExportadorCsv
         return texto.ToString();
     }
 
+    /// <summary>Convierte un resultado en un renglón CSV con punto decimal (cultura invariante). O(1).</summary>
+    /// <param name="resultado">Resultado de una medición.</param>
+    /// <returns>Renglón CSV.</returns>
     private static string ConvertirRenglon(ResultadoDeMedicion resultado)
     {
         CultureInfo invariante = CultureInfo.InvariantCulture;
@@ -64,7 +67,7 @@ public static class ExportadorCsv
         return string.Join(Separador, campos);
     }
 
-    /// <summary>Encierra el texto entre comillas si contiene comas o comillas (regla de RFC 4180).</summary>
+    /// <summary>Encierra el texto entre comillas si contiene comas o comillas (regla de RFC 4180). O(longitud del texto).</summary>
     private static string Escapar(string texto)
     {
         if (!texto.Contains(Separador) && !texto.Contains(Comilla))

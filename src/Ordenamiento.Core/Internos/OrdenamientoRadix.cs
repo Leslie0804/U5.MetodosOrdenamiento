@@ -77,6 +77,9 @@ public sealed class OrdenamientoRadix : OrdenamientoInterno<int>
         RegistrarMovimientos(2L * datos.Length);
     }
 
+    /// <summary>Busca el mínimo para desplazar los valores y aceptar negativos. O(n).</summary>
+    /// <param name="datos">Arreglo con al menos un elemento.</param>
+    /// <returns>El mínimo, como long.</returns>
     private long BuscarMinimo(int[] datos)
     {
         int minimo = datos[0];
@@ -91,6 +94,10 @@ public sealed class OrdenamientoRadix : OrdenamientoInterno<int>
         return minimo;
     }
 
+    /// <summary>Busca la clave desplazada más grande, que decide cuántos dígitos (pasadas) hacen falta. O(n).</summary>
+    /// <param name="datos">Arreglo con al menos un elemento.</param>
+    /// <param name="minimo">Mínimo de los datos.</param>
+    /// <returns>Clave máxima (valor − mínimo).</returns>
     private uint BuscarClaveMaxima(int[] datos, long minimo)
     {
         int maximo = datos[0];
@@ -105,12 +112,17 @@ public sealed class OrdenamientoRadix : OrdenamientoInterno<int>
         return ConvertirAClave(maximo, minimo);
     }
 
+    /// <summary>Extrae el dígito en base 10 de la clave desplazada en la posición indicada por el divisor. O(1).</summary>
+    /// <param name="valor">Valor original.</param>
+    /// <param name="minimo">Mínimo de los datos.</param>
+    /// <param name="divisor">1, 10, 100… según la pasada.</param>
+    /// <returns>Dígito entre 0 y 9.</returns>
     private static int ObtenerDigito(int valor, long minimo, ulong divisor) =>
         (int)(ConvertirAClave(valor, minimo) / divisor % Base);
 
     /// <summary>
     /// Desplaza el valor para que el mínimo valga 0. La resta se hace en long porque, por
-    /// ejemplo, int.MaxValue - int.MinValue no cabe en int, pero sí en uint.
+    /// ejemplo, int.MaxValue - int.MinValue no cabe en int, pero sí en uint. O(1).
     /// </summary>
     private static uint ConvertirAClave(int valor, long minimo) => (uint)(valor - minimo);
 }

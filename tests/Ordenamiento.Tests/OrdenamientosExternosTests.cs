@@ -12,6 +12,7 @@ public sealed class OrdenamientosExternosTests : IDisposable
 {
     private readonly CarpetaTemporal _carpeta = new();
 
+    /// <summary>Borra la carpeta temporal de la clase de prueba. O(archivos creados).</summary>
     public void Dispose() => _carpeta.Dispose();
 
     // ----- Casos comunes a los tres algoritmos -----
@@ -227,6 +228,10 @@ public sealed class OrdenamientosExternosTests : IDisposable
         Assert.Throws<ArgumentOutOfRangeException>(() => new OrdenamientoPorIntercalacion(0, new OrdenamientoRadix()));
     }
 
+    /// <summary>Escribe los datos en un archivo, lo ordena con el algoritmo indicado y devuelve el contenido final. O(costo del algoritmo).</summary>
+    /// <param name="algoritmo">Nombre del algoritmo externo.</param>
+    /// <param name="datos">Datos de entrada.</param>
+    /// <returns>Contenido del archivo ordenado.</returns>
     private int[] OrdenarEnArchivo(string algoritmo, int[] datos)
     {
         string ruta = _carpeta.Archivo($"{Guid.NewGuid():N}.bin");
@@ -235,6 +240,10 @@ public sealed class OrdenamientosExternosTests : IDisposable
         return ArchivoDeEnteros.Leer(ruta);
     }
 
+    /// <summary>Ordena los datos en un archivo y devuelve las operaciones contadas. O(costo del algoritmo).</summary>
+    /// <param name="ordenamiento">Instancia del algoritmo.</param>
+    /// <param name="datos">Datos de entrada.</param>
+    /// <returns>Operaciones contadas.</returns>
     private ConteoDeOperaciones OrdenarYContar(IOrdenamientoExterno ordenamiento, int[] datos)
     {
         string ruta = _carpeta.Archivo($"{Guid.NewGuid():N}.bin");

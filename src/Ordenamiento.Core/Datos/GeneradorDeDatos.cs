@@ -17,7 +17,7 @@ public sealed class GeneradorDeDatos
     private readonly int _semilla;
     private readonly int _valorMaximoExclusivo;
 
-    /// <summary>Crea un generador con la semilla y el rango de valores indicados.</summary>
+    /// <summary>Crea un generador con la semilla y el rango de valores indicados. O(1).</summary>
     /// <param name="semilla">Semilla del generador pseudoaleatorio.</param>
     /// <param name="valorMaximoExclusivo">Los valores quedan entre 0 y este número menos 1.</param>
     /// <exception cref="ArgumentOutOfRangeException">Si el valor máximo es menor que 1.</exception>
@@ -62,6 +62,9 @@ public sealed class GeneradorDeDatos
         return datos;
     }
 
+    /// <summary>Genera enteros uniformes en [0, máximo) a partir de la semilla. O(n).</summary>
+    /// <param name="cantidad">Número de datos.</param>
+    /// <returns>Datos en orden aleatorio.</returns>
     private int[] GenerarAleatorios(int cantidad)
     {
         // Se crea un Random nuevo en cada llamada para que el resultado dependa solo de la

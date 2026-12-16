@@ -17,7 +17,7 @@ public sealed class BancoDePruebas
     private readonly MedidorDeTiempo _medidor;
     private readonly GeneradorDeDatos _generador;
 
-    /// <summary>Crea el banco.</summary>
+    /// <summary>Crea el banco. O(1).</summary>
     /// <param name="configuracion">Tamaños y condiciones que se recorren.</param>
     /// <param name="algoritmos">Algoritmos que se miden; el banco no los desecha.</param>
     /// <param name="medidor">Reglas para cronometrar.</param>
@@ -53,6 +53,11 @@ public sealed class BancoDePruebas
         return resultados;
     }
 
+    /// <summary>Genera los datos de un tamaño y una condición, mide cada algoritmo con ellos y verifica su salida contra la referencia. O(suma del costo de los algoritmos).</summary>
+    /// <param name="tamano">Número de datos.</param>
+    /// <param name="condicion">Orden inicial de los datos.</param>
+    /// <param name="resultados">Lista donde se agregan los resultados.</param>
+    /// <param name="avance">Receptor del avance, o <c>null</c>.</param>
     private void MedirCombinacion(int tamano, CondicionDeDatos condicion, List<ResultadoDeMedicion> resultados, IProgress<ResultadoDeMedicion>? avance)
     {
         int[] datos = _generador.Generar(tamano, condicion);
@@ -70,7 +75,7 @@ public sealed class BancoDePruebas
 
     /// <summary>
     /// Ejecuta cada algoritmo una vez con pocos datos antes de medir, para que la primera
-    /// medición no pague costos de arranque (carga de código, primeros accesos al disco).
+    /// medición no pague costos de arranque (carga de código, primeros accesos al disco). O(costo de ordenar 2 000 datos con cada algoritmo).
     /// </summary>
     private void Calentar()
     {
@@ -82,6 +87,9 @@ public sealed class BancoDePruebas
         }
     }
 
+    /// <summary>Ordena una copia con <c>Array.Sort</c>; solo sirve para verificar las salidas. O(n log n).</summary>
+    /// <param name="datos">Datos originales.</param>
+    /// <returns>Copia ordenada.</returns>
     private static int[] OrdenarComoReferencia(int[] datos)
     {
         int[] referencia = (int[])datos.Clone();

@@ -14,7 +14,7 @@ internal sealed class OpcionIntercalarArchivos : IOpcionDeMenu
 
     private readonly ContextoDeConsola _contexto;
 
-    /// <summary>Crea la opción.</summary>
+    /// <summary>Crea la opción. O(1).</summary>
     public OpcionIntercalarArchivos(ContextoDeConsola contexto)
     {
         _contexto = contexto;
@@ -51,6 +51,9 @@ internal sealed class OpcionIntercalarArchivos : IOpcionDeMenu
         }
     }
 
+    /// <summary>Lee un archivo de enteros y lo dibuja con sus índices. O(n).</summary>
+    /// <param name="etiqueta">Nombre que se muestra (A, B o C).</param>
+    /// <param name="ruta">Ruta del archivo.</param>
     private void MostrarArchivo(string etiqueta, string ruta)
     {
         _contexto.Salida.WriteLine($"Archivo {etiqueta}:");

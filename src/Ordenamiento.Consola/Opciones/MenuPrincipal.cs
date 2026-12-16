@@ -14,14 +14,14 @@ internal sealed class MenuPrincipal
     private readonly ContextoDeConsola _contexto;
     private readonly IReadOnlyList<IOpcionDeMenu> _opciones;
 
-    /// <summary>Crea el menú con sus opciones, numeradas desde 1.</summary>
+    /// <summary>Crea el menú con sus opciones, numeradas desde 1. O(1).</summary>
     public MenuPrincipal(ContextoDeConsola contexto, IReadOnlyList<IOpcionDeMenu> opciones)
     {
         _contexto = contexto;
         _opciones = opciones;
     }
 
-    /// <summary>Repite el ciclo mostrar, elegir y ejecutar hasta que el usuario elige salir.</summary>
+    /// <summary>Repite el ciclo mostrar, elegir y ejecutar hasta que el usuario elige salir. O(costo de las opciones elegidas).</summary>
     public void Ejecutar()
     {
         while (true)
@@ -39,6 +39,7 @@ internal sealed class MenuPrincipal
         }
     }
 
+    /// <summary>Escribe el encabezado con los datos de la alumna y la lista numerada de opciones. O(p), con p opciones.</summary>
     private void MostrarMenu()
     {
         TextWriter salida = _contexto.Salida;
@@ -56,6 +57,8 @@ internal sealed class MenuPrincipal
         salida.WriteLine(Separador);
     }
 
+    /// <summary>Ejecuta una opción y, si falla, informa el error y regresa al menú en lugar de cerrar el programa. O(costo de la opción).</summary>
+    /// <param name="opcion">Opción elegida.</param>
     private void EjecutarSinDetenerElMenu(IOpcionDeMenu opcion)
     {
         try
