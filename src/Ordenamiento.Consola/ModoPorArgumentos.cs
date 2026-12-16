@@ -1,0 +1,91 @@
+using Ordenamiento.Consola.Interfaz;
+using Ordenamiento.Consola.Opciones;
+using Ordenamiento.Core.Banco;
+
+namespace Ordenamiento.Consola;
+
+/// <summary>
+/// Permite correr el banco o la demostración sin menú, por ejemplo desde una terminal:
+/// <code>
+/// dotnet run --project src/Ordenamiento.Consola -- --banco completo --csv resultados.csv
+/// dotnet run --project src/Ordenamiento.Consola -- --demo
+/// </code>
+/// </summary>
+internal sealed class ModoPorArgumentos
+{
+    private const int CodigoDeExito = 0;
+    private const int CodigoDeArgumentosInvalidos = 1;
+    private const string ArgumentoBanco = "--banco";
+    private const string ArgumentoCsv = "--csv";
+    private const string ArgumentoDemo = "--demo";
+    private const string ArgumentoAyuda = "--ayuda";
+    private const string BancoCompleto = "completo";
+    private const string BancoRapido = "rapido";
+
+    private readonly ContextoDeConsola _contexto;
+
+    /// <summary>Crea el modo por argumentos.</summary>
+    public ModoPorArgumentos(ContextoDeConsola contexto)
+    {
+        _contexto = contexto;
+    }
+
+    /// <summary>Interpreta los argumentos y ejecuta la acción pedida.</summary>
+    /// <returns>0 si todo salió bien; 1 si los argumentos no son válidos.</returns>
+    public int Ejecutar(string[] argumentos) => argumentos[0] switch
+    {
+        ArgumentoBanco => EjecutarBanco(argumentos),
+        ArgumentoDemo => EjecutarDemostracion(),
+        ArgumentoAyuda => MostrarAyuda(CodigoDeExito),
+        _ => MostrarAyuda(CodigoDeArgumentosInvalidos),
+    };
+
+    private int EjecutarBanco(string[] argumentos)
+    {
+        string tipo = argumentos.Length > 1 && !argumentos[1].StartsWith("--", StringComparison.Ordinal)
+            ? argumentos[1]
+            : BancoCompleto;
+        ConfiguracionDelBanco? configuracion = tipo switch
+        {
+            BancoCompleto => ConfiguracionDelBanco.Completa,
+            BancoRapido => ConfiguracionDelBanco.Rapida,
+            _ => null,
+        };
+
+        if (configuracion is null)
+        {
+            Mensajes.Error(_contexto.Salida, $"Tipo de banco desconocido: \"{tipo}\". Usa \"{BancoCompleto}\" o \"{BancoRapido}\".");
+            return CodigoDeArgumentosInvalidos;
+        }
+
+        var ejecutor = new EjecutorDeBanco(_contexto.Salida);
+        ejecutor.DescribirConfiguracion(configuracion);
+        IReadOnlyList<ResultadoDeMedicion> resultados = ejecutor.Ejecutar(configuracion);
+        ejecutor.Exportar(resultados, BuscarRutaCsv(argumentos) ?? $"resultados-banco-{tipo}.csv");
+        return CodigoDeExito;
+    }
+
+    private int EjecutarDemostracion()
+    {
+        new OpcionDemostracionAutomatica(_contexto).Ejecutar();
+        return CodigoDeExito;
+    }
+
+    private static string? BuscarRutaCsv(string[] argumentos)
+    {
+        int posicion = Array.IndexOf(argumentos, ArgumentoCsv);
+        bool tieneValor = posicion >= 0 && posicion + 1 < argumentos.Length;
+        return tieneValor ? argumentos[posicion + 1] : null;
+    }
+
+    private int MostrarAyuda(int codigoDeSalida)
+    {
+        TextWriter salida = _contexto.Salida;
+        salida.WriteLine("Uso:");
+        salida.WriteLine("  Ordenamiento.Consola                                   Abre el menú interactivo.");
+        salida.WriteLine("  Ordenamiento.Consola --banco [completo|rapido] [--csv ruta]  Corre el banco y exporta a CSV.");
+        salida.WriteLine("  Ordenamiento.Consola --demo                            Corre la demostración de casos límite.");
+        salida.WriteLine("  Ordenamiento.Consola --ayuda                           Muestra esta ayuda.");
+        return codigoDeSalida;
+    }
+}
